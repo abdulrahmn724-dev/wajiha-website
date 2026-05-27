@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>نموذج محفظة أعمال — واجهة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7;
+    --ink:#111;
+    --accent:#FF4F1F;
+    --muted:#666;
+    --line:rgba(17,17,17,0.1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.7;overflow-x:hidden}
+  h1,h2,h3,.display{font-family:'Reem Kufi',sans-serif;letter-spacing:-0.02em}
+
+  /* Back to Wajiha */
+  .back-link{
+    position:fixed;top:20px;right:20px;z-index:200;
+    background:var(--ink);color:#fff;
+    padding:10px 18px;border-radius:100px;font-size:13px;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  }
+  .back-link:hover{background:var(--accent)}
+
+  .concept-badge{
+    position:fixed;top:20px;left:20px;z-index:200;
+    background:var(--accent);color:#fff;
+    padding:8px 16px;border-radius:100px;font-size:12px;font-weight:600;
+  }
+
+  /* NAV */
+  nav{
+    padding:80px 6vw 0;display:flex;justify-content:space-between;align-items:center;
+  }
+  .logo{font-family:'Reem Kufi',sans-serif;font-size:24px;font-weight:700}
+  .logo span{color:var(--accent)}
+  nav ul{list-style:none;display:flex;gap:32px}
+  nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+  nav a:hover{color:var(--accent)}
+
+  /* HERO */
+  .hero{padding:100px 6vw 80px}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:13px;color:var(--muted);margin-bottom:24px;
+  }
+  .hero-tag .dot{width:8px;height:8px;background:#22C55E;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1{
+    font-size:clamp(56px,10vw,160px);line-height:1.05;letter-spacing:-0.04em;
+    font-weight:700;
+  }
+  h1 .stroke{
+    -webkit-text-stroke:2px var(--ink);color:transparent;
+  }
+  h1 .accent{color:var(--accent)}
+  .hero-bottom{
+    margin-top:40px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px;
+  }
+  .hero-lede{max-width:500px;font-size:17px;color:var(--muted)}
+  .hero-arrow{
+    width:80px;height:80px;background:var(--ink);color:#fff;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:32px;text-decoration:none;
+    transition:transform .3s, background .3s;
+  }
+  .hero-arrow:hover{background:var(--accent);transform:rotate(45deg) scale(1.1)}
+
+  /* MARQUEE */
+  .marquee{
+    background:var(--ink);color:#FAFAF7;padding:24px 0;overflow:hidden;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .marquee-track{
+    display:flex;gap:60px;white-space:nowrap;
+    font-family:'Reem Kufi',sans-serif;font-size:28px;font-weight:500;
+    animation:scroll 30s linear infinite;
+  }
+  .marquee-track span{display:inline-flex;align-items:center;gap:60px}
+  .marquee-track span::after{content:'✦';color:var(--accent)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* WORK */
+  .work{padding:120px 6vw}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:20px}
+  .section-label{
+    font-size:12px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .section-label::before{content:'';width:30px;height:2px;background:var(--accent)}
+  .section-title{font-size:clamp(40px,6vw,80px);line-height:1.1;max-width:700px}
+  .section-title em{color:var(--accent);font-style:italic}
+
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+  .project{
+    background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .project:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,0.1)}
+  .project-img{
+    aspect-ratio:16/10;background:linear-gradient(135deg,#FFE4D6,#FFCCA8);
+    position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  }
+  .project:nth-child(2) .project-img{background:linear-gradient(135deg,#D6E4FF,#A8C8FF)}
+  .project:nth-child(3) .project-img{background:linear-gradient(135deg,#E4FFD6,#A8FFB8)}
+  .project:nth-child(4) .project-img{background:linear-gradient(135deg,#FFD6E4,#FFA8C8)}
+  .project-img .icon{font-size:100px;opacity:.7}
+  .project-body{padding:30px}
+  .project-cat{font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;font-weight:600;margin-bottom:10px}
+  .project h3{font-size:28px;font-weight:600;margin-bottom:8px}
+  .project p{color:var(--muted);font-size:15px;margin-bottom:20px}
+  .project .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .project .tags span{font-size:12px;padding:6px 14px;border:1px solid var(--line);border-radius:100px;color:var(--muted)}
+
+  /* ABOUT */
+  .about{
+    padding:120px 6vw;background:var(--ink);color:#FAFAF7;
+    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  }
+  .about-image{
+    aspect-ratio:1/1;border-radius:20px;
+    background:linear-gradient(135deg,var(--accent),#FF8B5C);
+    position:relative;overflow:hidden;
+  }
+  .about-image::after{
+    content:'✿';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    font-size:160px;color:rgba(255,255,255,0.3);
+  }
+  .about h2{font-size:clamp(40px,5vw,72px);line-height:1.1;margin-bottom:30px}
+  .about h2 em{color:var(--accent);font-style:italic}
+  .about p{font-size:16px;margin-bottom:20px;opacity:.85}
+
+  /* SKILLS */
+  .skills{padding:120px 6vw}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px}
+  .skill{
+    border:1px solid var(--line);border-radius:18px;padding:36px 28px;
+    transition:border-color .3s, background .3s;
+  }
+  .skill:hover{border-color:var(--accent);background:#fff}
+  .skill-num{font-family:'Reem Kufi',sans-serif;font-size:60px;color:var(--accent);line-height:1;font-weight:600}
+  .skill h3{font-size:22px;margin:20px 0 10px}
+  .skill p{color:var(--muted);font-size:14px}
+
+  /* CTA */
+  .cta{
+    padding:140px 6vw;text-align:center;
+    background:var(--accent);color:#fff;
+  }
+  .cta h2{font-size:clamp(48px,8vw,120px);line-height:1.05;letter-spacing:-0.03em;margin-bottom:24px}
+  .cta p{font-size:18px;margin-bottom:40px;opacity:.9;max-width:520px;margin-left:auto;margin-right:auto}
+  .cta .btn{
+    background:var(--ink);color:#fff;padding:20px 40px;border-radius:100px;
+    text-decoration:none;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform .2s;
+  }
+  .cta .btn:hover{transform:translateY(-3px)}
+
+  /* FOOTER */
+  footer{
+    background:var(--ink);color:#FAFAF7;padding:60px 6vw 30px;
+  }
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:50px;padding-bottom:50px;border-bottom:1px solid rgba(250,250,247,0.15)}
+  footer h4{font-family:'Reem Kufi',sans-serif;font-size:20px;margin-bottom:16px}
+  footer p,footer li{font-size:14px;opacity:.7;margin-bottom:8px;list-style:none}
+  footer a{color:#fff;text-decoration:none}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.6;flex-wrap:wrap;gap:10px}
+
+  @media (max-width:900px){
+    nav{padding-top:90px;flex-direction:column;gap:20px}
+    .hero-bottom{flex-direction:column;align-items:flex-start}
+    .work-grid{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;gap:40px}
+    .skills-grid{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr;gap:30px}
+  }
+</style>
+</head>
+<body>
+
+<a href="sanaa-v3.html" class="back-link">→ العودة لواجهة</a>
+<span class="concept-badge">✦ نموذج تصميم</span>
+
+<nav>
+  <span class="logo">استوديو<span>.</span></span>
+  <ul>
+    <li><a href="#work">الأعمال</a></li>
+    <li><a href="#about">عنّي</a></li>
+    <li><a href="#cta">تواصل</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag"><span class="dot"></span> متاحة لمشاريع جديدة</div>
+  <h1>أُحوّل <span class="accent">الأفكار</span><br/>إلى <span class="stroke">هويات</span><br/>تُحكى.</h1>
+  <div class="hero-bottom">
+    <p class="hero-lede">مصمّمة جرافيك مستقلة، أعمل مع علامات تجارية تؤمن أن التصميم الجيد يحكي قصة قبل أن يبيع منتجاً.</p>
+    <a href="#work" class="hero-arrow">↓</a>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>هويات بصرية</span><span>تصميم مطبوعات</span><span>تصميم تغليف</span><span>توجيه فني</span>
+    <span>هويات بصرية</span><span>تصميم مطبوعات</span><span>تصميم تغليف</span><span>توجيه فني</span>
+  </div>
+</div>
+
+<section class="work" id="work">
+  <div class="section-head">
+    <div>
+      <span class="section-label">الأعمال المختارة</span>
+      <h2 class="section-title">مشاريع<br/><em>تستحق</em> الحكاية.</h2>
+    </div>
+  </div>
+
+  <div class="work-grid">
+    <div class="project">
+      <div class="project-img"><span class="icon">☕</span></div>
+      <div class="project-body">
+        <div class="project-cat">هوية بصرية</div>
+        <h3>مقهى متخصّص</h3>
+        <p>هوية بصرية كاملة لمقهى متخصّص بالقهوة المختصّة، من الشعار إلى أكواب القهوة.</p>
+        <div class="tags"><span>شعار</span><span>أدوات</span><span>تغليف</span></div>
+      </div>
+    </div>
+    <div class="project">
+      <div class="project-img"><span class="icon">🌿</span></div>
+      <div class="project-body">
+        <div class="project-cat">تصميم تغليف</div>
+        <h3>منتجات عناية طبيعية</h3>
+        <p>تصميم تغليف لمجموعة منتجات عناية طبيعية بتركيز على الاستدامة والبساطة.</p>
+        <div class="tags"><span>تغليف</span><span>لافتات</span><span>طباعة</span></div>
+      </div>
+    </div>
+    <div class="project">
+      <div class="project-img"><span class="icon">📖</span></div>
+      <div class="project-body">
+        <div class="project-cat">تصميم كتاب</div>
+        <h3>مجموعة شعرية</h3>
+        <p>تصميم غلاف وتنسيق داخلي لمجموعة شعرية معاصرة، بطابع تجريدي راقٍ.</p>
+        <div class="tags"><span>طباعة</span><span>تنسيق</span></div>
+      </div>
+    </div>
+    <div class="project">
+      <div class="project-img"><span class="icon">🎨</span></div>
+      <div class="project-body">
+        <div class="project-cat">معرض فني</div>
+        <h3>هوية معرض فنّي</h3>
+        <p>هوية بصرية كاملة لمعرض فنون معاصرة، شملت المطبوعات والمنشورات الرقمية.</p>
+        <div class="tags"><span>شعار</span><span>منشورات</span><span>لافتات</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-image"></div>
+  <div>
+    <span class="section-label" style="color:var(--accent)">عنّي</span>
+    <h2>أصمّم لأُخبر <em>قصصاً</em>.</h2>
+    <p>منذ أكثر من ٥ سنوات وأنا أعمل في عالم التصميم البصري، أساعد العلامات التجارية على إيجاد صوتها الخاص في زحام السوق.</p>
+    <p>أؤمن أن كل علامة تحمل قصة، ومهمّتي أن أكتشفها وأحوّلها إلى لغة بصرية يفهمها جمهورها بنظرة واحدة.</p>
+    <p>أعمل مع رواد الأعمال والمشاريع الصغيرة الذين يقدّرون التصميم الذكي ولا يخافون من التميّز.</p>
+  </div>
+</section>
+
+<section class="skills">
+  <span class="section-label">ما أقدّمه</span>
+  <h2 class="section-title">خدمات بـ<em>عقلية</em> استراتيجية.</h2>
+
+  <div class="skills-grid">
+    <div class="skill">
+      <div class="skill-num">٠١</div>
+      <h3>الهوية البصرية</h3>
+      <p>شعار، ألوان، خطوط، وأدوات تطبيقية تُكوّن شخصية بصرية متكاملة لعلامتك.</p>
+    </div>
+    <div class="skill">
+      <div class="skill-num">٠٢</div>
+      <h3>تصميم التغليف</h3>
+      <p>تغليف يُلفت النظر على الرفّ ويعكس قصة المنتج، بدراسة دقيقة للجمهور.</p>
+    </div>
+    <div class="skill">
+      <div class="skill-num">٠٣</div>
+      <h3>التوجيه الفنّي</h3>
+      <p>إشراف فنّي على جلسات التصوير والحملات الإعلانية لضمان اتساق الرسالة البصرية.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <h2>هل لديك<br/>قصة <span class="stroke" style="-webkit-text-stroke-color:#fff">نحكيها</span>؟</h2>
+  <p>أرحّب بالحديث عن مشروعك. أرسل لي تفاصيل ما تحتاجه ولنبدأ صياغة شيء جميل معاً.</p>
+  <a href="#" class="btn">ابدأ المحادثة ←</a>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <h4>استوديو.</h4>
+      <p>مصمّمة جرافيك مستقلة، أصنع هويات بصرية تحكي قصصاً للعلامات التي تؤمن بقوة التصميم.</p>
+    </div>
+    <div>
+      <h4>تواصل</h4>
+      <ul>
+        <li>hello@example.com</li>
+        <li>966 50 000 0000+</li>
+      </ul>
+    </div>
+    <div>
+      <h4>تابعي</h4>
+      <ul>
+        <li><a href="#">إنستقرام</a></li>
+        <li><a href="#">بيهانس</a></li>
+        <li><a href="#">دريبل</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© ٢٠٢٦ استوديو. جميع الحقوق محفوظة.</span>
+    <span>تصميم وتطوير بواسطة <a href="sanaa-v3.html" style="color:var(--accent)">واجهة</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

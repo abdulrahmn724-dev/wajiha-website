@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>نموذج مطعم — واجهة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1A0F08;
+    --cream:#F5E6D3;
+    --gold:#C9A961;
+    --dark:#0F0904;
+    --text:#F5E6D3;
+    --muted:rgba(245,230,211,0.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;line-height:1.7;overflow-x:hidden}
+  body{
+    background-image:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,169,97,0.15), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 0% 80%, rgba(201,169,97,0.08), transparent 70%);
+  }
+  h1,h2,h3,.serif{font-family:'Amiri',serif;font-weight:700}
+
+  /* Back to Wajiha */
+  .back-link{
+    position:fixed;top:20px;right:20px;z-index:200;
+    background:rgba(15,9,4,0.8);backdrop-filter:blur(20px);
+    border:1px solid rgba(201,169,97,0.3);
+    padding:10px 18px;border-radius:100px;font-size:13px;
+    color:var(--cream);text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .back-link:hover{background:rgba(201,169,97,0.15)}
+
+  .concept-badge{
+    position:fixed;top:20px;left:20px;z-index:200;
+    background:rgba(201,169,97,0.15);backdrop-filter:blur(20px);
+    border:1px solid rgba(201,169,97,0.4);
+    padding:8px 16px;border-radius:100px;font-size:12px;
+    color:var(--gold);font-weight:500;
+  }
+
+  /* NAV */
+  nav{
+    padding:80px 6vw 0;display:flex;justify-content:space-between;align-items:center;
+  }
+  .logo{font-family:'Amiri',serif;font-size:28px;font-weight:700;color:var(--gold)}
+  nav ul{list-style:none;display:flex;gap:32px}
+  nav a{color:var(--cream);text-decoration:none;font-size:14px}
+  nav a:hover{color:var(--gold)}
+
+  /* HERO */
+  .hero{
+    padding:80px 6vw 120px;
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .hero-eyebrow{
+    font-size:12px;letter-spacing:.3em;color:var(--gold);margin-bottom:24px;
+    display:inline-flex;align-items:center;gap:12px;
+  }
+  .hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+  h1{font-size:clamp(48px,7vw,96px);line-height:1.2;letter-spacing:-0.01em;margin-bottom:24px}
+  h1 em{color:var(--gold);font-style:italic}
+  .hero p{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    padding:16px 32px;border-radius:4px;text-decoration:none;font-weight:500;font-size:14px;
+    display:inline-flex;align-items:center;gap:10px;transition:all .2s;
+  }
+  .btn-primary{background:var(--gold);color:var(--dark)}
+  .btn-primary:hover{background:var(--cream)}
+  .btn-outline{border:1px solid var(--gold);color:var(--gold)}
+  .btn-outline:hover{background:var(--gold);color:var(--dark)}
+
+  .hero-image{
+    aspect-ratio:4/5;border-radius:8px;overflow:hidden;position:relative;
+    background:
+      linear-gradient(135deg,rgba(15,9,4,0.3),rgba(201,169,97,0.2)),
+      radial-gradient(circle at 30% 40%, #8B4513 0%, #3C1810 50%, #1A0F08 100%);
+    box-shadow:0 30px 80px rgba(0,0,0,0.5);
+  }
+  .hero-image::after{
+    content:'🍽';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    font-size:120px;opacity:.2;
+  }
+  .hero-image-tag{
+    position:absolute;bottom:24px;right:24px;
+    background:rgba(15,9,4,0.7);backdrop-filter:blur(10px);
+    padding:14px 20px;border-radius:6px;border:1px solid rgba(201,169,97,0.3);
+  }
+  .hero-image-tag .label{font-size:11px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase}
+  .hero-image-tag .value{font-family:'Amiri',serif;font-size:22px;margin-top:4px}
+
+  /* STATS */
+  .stats{
+    padding:60px 6vw;border-top:1px solid rgba(201,169,97,0.15);
+    border-bottom:1px solid rgba(201,169,97,0.15);
+    display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
+  }
+  .stat .num{font-family:'Amiri',serif;font-size:48px;color:var(--gold);line-height:1}
+  .stat .lbl{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* MENU SECTION */
+  .menu{padding:120px 6vw}
+  .section-label{
+    font-size:12px;letter-spacing:.3em;color:var(--gold);
+    display:inline-flex;align-items:center;gap:12px;margin-bottom:20px;
+  }
+  .section-label::before{content:'';width:40px;height:1px;background:var(--gold)}
+  .section-title{font-size:clamp(40px,5vw,72px);line-height:1.25;margin-bottom:60px}
+  .section-title em{color:var(--gold);font-style:italic}
+
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .dish{
+    background:rgba(245,230,211,0.03);border:1px solid rgba(201,169,97,0.15);
+    border-radius:6px;overflow:hidden;transition:transform .3s, border-color .3s;
+  }
+  .dish:hover{transform:translateY(-6px);border-color:rgba(201,169,97,0.4)}
+  .dish-img{
+    aspect-ratio:1.2/1;background:linear-gradient(135deg,#3C1810,#1A0F08);
+    display:flex;align-items:center;justify-content:center;font-size:80px;opacity:.5;
+  }
+  .dish-body{padding:24px}
+  .dish-cat{font-size:11px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+  .dish h3{font-size:24px;margin-bottom:8px}
+  .dish p{font-size:14px;color:var(--muted);margin-bottom:16px;min-height:48px}
+  .dish-price{font-family:'Amiri',serif;font-size:22px;color:var(--gold)}
+  .dish-price small{font-family:'Tajawal',sans-serif;font-size:13px;color:var(--muted);font-weight:400}
+
+  /* STORY */
+  .story{
+    padding:120px 6vw;
+    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  }
+  .story-image{
+    aspect-ratio:1/1;border-radius:6px;
+    background:
+      linear-gradient(135deg,rgba(15,9,4,0.4),rgba(201,169,97,0.1)),
+      radial-gradient(circle at 70% 30%, #8B4513 0%, #1A0F08 70%);
+    position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5);
+  }
+  .story-image::after{
+    content:'✦';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    font-size:140px;color:var(--gold);opacity:.3;
+  }
+  .story h2{font-size:clamp(36px,4.5vw,60px);line-height:1.25;margin-bottom:30px}
+  .story p{font-size:16px;color:var(--muted);margin-bottom:20px}
+
+  /* RESERVATION */
+  .reserve{
+    padding:120px 6vw;text-align:center;
+    background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(201,169,97,0.12),transparent 70%);
+    border-top:1px solid rgba(201,169,97,0.15);
+  }
+  .reserve h2{font-size:clamp(40px,6vw,80px);line-height:1.25;margin-bottom:24px}
+  .reserve h2 em{color:var(--gold);font-style:italic}
+  .reserve p{font-size:17px;color:var(--muted);max-width:540px;margin:0 auto 40px}
+
+  /* FOOTER */
+  footer{
+    border-top:1px solid rgba(201,169,97,0.15);
+    padding:60px 6vw;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;
+  }
+  footer h4{font-family:'Amiri',serif;font-size:22px;color:var(--gold);margin-bottom:16px}
+  footer p,footer li{font-size:14px;color:var(--muted);margin-bottom:8px;list-style:none}
+  .copyright{
+    grid-column:1/-1;padding-top:30px;margin-top:30px;
+    border-top:1px solid rgba(201,169,97,0.15);
+    text-align:center;font-size:12px;color:var(--muted);
+  }
+
+  @media (max-width:900px){
+    nav{padding-top:90px;flex-direction:column;gap:20px}
+    nav ul{gap:20px;font-size:13px}
+    .hero{grid-template-columns:1fr;padding:60px 6vw 80px}
+    .hero-image{aspect-ratio:4/3}
+    .stats{grid-template-columns:1fr 1fr;gap:30px}
+    .menu-grid{grid-template-columns:1fr}
+    .story{grid-template-columns:1fr;gap:40px}
+    footer{grid-template-columns:1fr;gap:30px}
+  }
+</style>
+</head>
+<body>
+
+<a href="sanaa-v3.html" class="back-link">→ العودة لواجهة</a>
+<span class="concept-badge">✦ نموذج تصميم</span>
+
+<nav>
+  <span class="logo">المائدة</span>
+  <ul>
+    <li><a href="#menu">القائمة</a></li>
+    <li><a href="#story">قصتنا</a></li>
+    <li><a href="#reserve">احجز طاولة</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">مطعم شامي عصري</span>
+    <h1>طعم <em>أصيل</em><br/>بلمسة عصرية.</h1>
+    <p>تجربة طعام تجمع بين عراقة الموروث الشامي وروح المطبخ الحديث، في أجواء تليق بأجمل اللحظات.</p>
+    <div class="hero-ctas">
+      <a href="#reserve" class="btn btn-primary">احجز طاولتك ←</a>
+      <a href="#menu" class="btn btn-outline">شاهد القائمة</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-tag">
+      <div class="label">منذ ٢٠١٨</div>
+      <div class="value">صنعة الذوّاقة</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="num">٤٠+</div><div class="lbl">طبق مميّز</div></div>
+  <div class="stat"><div class="num">٧</div><div class="lbl">سنوات من الإبداع</div></div>
+  <div class="stat"><div class="num">٤.٩</div><div class="lbl">تقييم زوّارنا</div></div>
+  <div class="stat"><div class="num">١٢ ك</div><div class="lbl">طلب أسبوعياً</div></div>
+</section>
+
+<section class="menu" id="menu">
+  <span class="section-label">قائمة الطعام</span>
+  <h2 class="section-title">أطباق تستحق <em>التجربة</em>.</h2>
+
+  <div class="menu-grid">
+    <div class="dish">
+      <div class="dish-img">🥗</div>
+      <div class="dish-body">
+        <div class="dish-cat">مقبّلات</div>
+        <h3>تبولة بالرمّان</h3>
+        <p>بقدونس طازج، حبات رمان حمضية، وزيت زيتون بكر فاخر.</p>
+        <div class="dish-price">٢٨ <small>ر.س</small></div>
+      </div>
+    </div>
+    <div class="dish">
+      <div class="dish-img">🍖</div>
+      <div class="dish-body">
+        <div class="dish-cat">أطباق رئيسية</div>
+        <h3>مشاوي مشكّلة</h3>
+        <p>تشكيلة من اللحوم المتبّلة على الفحم، مع أرز بسمتي وخضار مشوية.</p>
+        <div class="dish-price">٩٥ <small>ر.س</small></div>
+      </div>
+    </div>
+    <div class="dish">
+      <div class="dish-img">🍲</div>
+      <div class="dish-body">
+        <div class="dish-cat">أطباق رئيسية</div>
+        <h3>منسف ضيافة</h3>
+        <p>أرز بسمتي على الطريقة الشامية مع لحم غنم طري وصنوبر محمّص.</p>
+        <div class="dish-price">١٢٠ <small>ر.س</small></div>
+      </div>
+    </div>
+    <div class="dish">
+      <div class="dish-img">🥘</div>
+      <div class="dish-body">
+        <div class="dish-cat">أطباق رئيسية</div>
+        <h3>مقلوبة باذنجان</h3>
+        <p>أرز ولحم وباذنجان مقلي بالتوابل الشامية الخاصة.</p>
+        <div class="dish-price">٨٥ <small>ر.س</small></div>
+      </div>
+    </div>
+    <div class="dish">
+      <div class="dish-img">🍮</div>
+      <div class="dish-body">
+        <div class="dish-cat">حلويات</div>
+        <h3>كنافة بالقشطة</h3>
+        <p>كنافة ناعمة مع قشطة طازجة وقطر مع رشّة فستق حلبي.</p>
+        <div class="dish-price">٣٥ <small>ر.س</small></div>
+      </div>
+    </div>
+    <div class="dish">
+      <div class="dish-img">☕</div>
+      <div class="dish-body">
+        <div class="dish-cat">مشروبات</div>
+        <h3>قهوة عربية</h3>
+        <p>قهوة عربية أصيلة بالهيل، تُقدّم مع التمر والحلوى.</p>
+        <div class="dish-price">١٨ <small>ر.س</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-image"></div>
+  <div>
+    <span class="section-label">قصتنا</span>
+    <h2>تراث في كل <em>وصفة</em>.</h2>
+    <p>بدأت قصتنا من شغف بالمطبخ الشامي وحُلم بأن نقدّم نكهات الطفولة بأسلوب يحترم ذوق اليوم.</p>
+    <p>كل طبق نقدّمه يحمل قصة، وكل وصفة فيها أثر من أيدي جدّاتنا، نطبخها اليوم بنفس الحب وبأجود المكوّنات الطازجة.</p>
+    <p>نؤمن بأن الطعام تجربة، لا مجرد وجبة. لذلك نعتني بكل التفاصيل — من اختيار المكوّنات إلى لحظة تقديم الطبق على طاولتك.</p>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <h2>طاولتك في <em>انتظارك</em>.</h2>
+  <p>احجز الآن واستمتع بتجربة طعام لا تُنسى. متاحون للحجوزات اليومية والمناسبات الخاصة.</p>
+  <a href="#" class="btn btn-primary">احجز عبر واتساب ←</a>
+</section>
+
+<footer>
+  <div>
+    <h4>المائدة</h4>
+    <p>طعم أصيل بلمسة عصرية، يجمع الموروث الشامي بروح المطبخ الحديث.</p>
+  </div>
+  <div>
+    <h4>تواصل معنا</h4>
+    <ul>
+      <li>الرياض، حي الياسمين</li>
+      <li>966 50 000 0000+</li>
+      <li>hello@example.com</li>
+    </ul>
+  </div>
+  <div>
+    <h4>أوقات العمل</h4>
+    <ul>
+      <li>السبت – الخميس: ١٢ ظهراً – ١٢ منتصف الليل</li>
+      <li>الجمعة: ٤ عصراً – ١٢ منتصف الليل</li>
+    </ul>
+  </div>
+  <div class="copyright">© ٢٠٢٦ المائدة. تصميم وتطوير بواسطة <a href="sanaa-v3.html" style="color:var(--gold)">واجهة</a></div>
+</footer>
+
+</body>
+</html>
